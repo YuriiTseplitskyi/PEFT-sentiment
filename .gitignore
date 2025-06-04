@@ -1,0 +1,4 @@
+/models/logs
+/models/models_checkpoints
+/dataset/data
+/dataset/triton
