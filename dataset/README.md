@@ -17,8 +17,8 @@ The notebooks in this directory handle:
   - `0`: Negative sentiment  
   - `1`: Neutral sentiment  
   - `2`: Positive sentiment  
+  - `labeled_tweets.csv` is the exception: `1`, `2`, `3`  
 - Dataset balancing and sampling to ensure reasonable class distributions  
-- Train/test splitting for model evaluation  
 
 ## Data Sources
 
@@ -27,4 +27,6 @@ The datasets are sourced from multiple domains:
 - YouTube comments  
 - Financial news and statements (SEntFiN, FIQA)  
 - Twitter data  
-- DynaSent benchmark  
+- DynaSent benchmark
+
+The data itself is not in the repository. The [main README](../README.md#data) lists every file, where to get it and which cells need an edit.

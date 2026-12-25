@@ -4,14 +4,14 @@ This directory contains the implementation of various sentiment analysis models 
 
 ## Contents
 
-- `base_models.ipynb`: Notebook implementing classification layer fine-tuning of transformer models for sentiment analysis tasks  
-- `peft-models.ipynb`: Notebook implementing parameter-efficient fine-tuning techniques  
+- `base_models.ipynb`: Trains ModernBERT on one domain, then LoRA, prompt tuning or IA3 on tweets  
+- `peft-models.ipynb`: LoRA or prompt tuning on a ModernBERT that already knows sentiment  
 
 ## Implemented Models
 
-### Classification Layer Fine-Tuning
+### Base models
 
-Baseline models that fine-tune the classification layer of pre-trained transformers on sentiment datasets from different domains (YouTube, finance, social media).
+`answerdotai/ModernBERT-base` with a new three-class layer, trained on YouTube comments or on financial news.
 
 ### PEFT Techniques
 
@@ -21,20 +21,9 @@ Implementation of several parameter-efficient fine-tuning approaches:
 - **Prompt Tuning**: Learning continuous prompts while freezing model parameters  
 - **IA³**: Infused Adapter by Inhibiting and Amplifying Inner Activations  
 
-## Key Features
-
-- Metrics tracking (precision, recall, F1 score)  
-- Cross-dataset evaluation to test generalization capabilities  
-- Memory-efficient implementation  
-- Comparison between full fine-tuning and PEFT approaches  
-
 ## Usage
 
-The notebooks contain complete implementations that can be run to:
+Both notebooks need the prepared data and a few edits before they run. The [main README](../README.md#cells-to-edit) lists them.
 
-- Load pre-processed sentiment datasets  
-- Initialize models with different parameter-efficient techniques  
-- Train models on domain-specific data  
-- Evaluate performance across domains  
-
-All models are configured to classify text into **negative (0)**, **neutral (1)**, or **positive (2)** sentiment categories.
+Labels are **negative (0)**, **neutral (1)** and **positive (2)**. Each training run prints precision, recall and F1 on the
+held-out part of the data. No scores are stored in the notebooks.
